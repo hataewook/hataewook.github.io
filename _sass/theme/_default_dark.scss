@@ -34,23 +34,39 @@ $navicon-height             : 4px;
 $sidebar-link-max-width     : 250px;
 $sidebar-screen-min-width   : 1024px;
 
-/* Dark theme for the site */
+/* Dark theme for the site (Tufte-inspired matte charcoal palette) */
 html[data-theme="dark"] {
-    --global-base-color                 : #{$primary-color};
-    --global-bg-color                   : #{$background};
-    --global-footer-bg-color            : #{$background};
-    --global-border-color               : #{$light-gray};
-    --global-dark-border-color          : #{$background-light};
-    --global-code-background-color      : #fafafa;
-    --global-code-text-color            : #{$darker-gray};
-    --global-fig-caption-color          : #{$light-gray};
-    --global-link-color                 : #{$link};
-    --global-link-color-hover           : #{$link-dark};
-    --global-link-color-visited         : #{$link-light};
-    --global-masthead-link-color        : #{$text};
-    --global-masthead-link-color-hover  : #{$primary-color};
-    --global-text-color                 : #{$text};
-    --global-text-color-light           : #f3f3f3;
-    --global-thead-color                : #{$background-lighter};
+    --global-base-color                 : #8cb8c7;
+    --global-bg-color                   : #151515;
+    --global-footer-bg-color            : #151515;
+    --global-border-color               : rgba(255, 255, 248, 0.12);
+    --global-dark-border-color          : rgba(255, 255, 248, 0.18);
+    --global-code-background-color      : #20201e;
+    --global-code-text-color            : #e2e2da;
+    --global-fig-caption-color          : #9a9a92;
+    --global-link-color                 : #8cb8c7;
+    --global-link-color-hover           : #b7d7e2;
+    --global-link-color-visited         : #789ea9;
+    --global-masthead-link-color        : #d4d4cc;
+    --global-masthead-link-color-hover  : #fffff8;
+    --global-text-color                 : #dfdfd8;
+    --global-text-color-light           : #96968e;
+    --global-thead-color                : #1f1f1d;
+
+    /* Editorial tokens */
+    --editorial-surface                 : #1d1d1b;
+    --editorial-masthead-bg             : rgba(21, 21, 21, 0.90);
+    --editorial-hover-pill              : rgba(255, 255, 248, 0.08);
+    --editorial-link-underline          : rgba(140, 184, 199, 0.42);
+    --editorial-highlight-weak          : rgba(255, 255, 248, 0.12);
+    --editorial-highlight-strong        : rgba(255, 255, 248, 0.24);
+    --editorial-example-bg              : rgba(61, 153, 112, 0.18);
+    --editorial-example-border          : rgba(95, 184, 144, 0.42);
+    --editorial-definition-bg           : rgba(74, 134, 168, 0.18);
+    --editorial-definition-border       : rgba(114, 174, 206, 0.42);
+    --editorial-recap-bg                : rgba(192, 138, 30, 0.18);
+    --editorial-recap-border            : rgba(214, 164, 62, 0.42);
+    --editorial-note-bg                 : rgba(255, 255, 248, 0.06);
+    --editorial-note-border             : rgba(255, 255, 248, 0.22);
 }
 

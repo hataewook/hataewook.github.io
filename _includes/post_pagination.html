@@ -1,14 +1,37 @@
 {% include base_path %}
 
-{% if page.previous or page.next %}
+{% if page.collection == 'posts' %}
+  {% assign cur_lang = page.lang | default: 'en' %}
+  {% assign prev_post = nil %}
+  {% assign next_post = nil %}
+  {% assign found_self = false %}
+  {% for p in site.posts %}
+    {% assign p_lang = p.lang | default: 'en' %}
+    {% if p_lang == cur_lang %}
+      {% if found_self %}
+        {% assign prev_post = p %}
+        {% break %}
+      {% elsif p.url == page.url %}
+        {% assign found_self = true %}
+      {% else %}
+        {% assign next_post = p %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% else %}
+  {% assign prev_post = page.previous %}
+  {% assign next_post = page.next %}
+{% endif %}
+
+{% if prev_post or next_post %}
   <nav class="pagination">
-    {% if page.previous %}
-      <a href="{{ base_path }}{{ page.previous.url }}" class="pagination--pager" title="{{ page.previous.title | markdownify | strip_html }}">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a>
+    {% if prev_post %}
+      <a href="{{ base_path }}{{ prev_post.url }}" class="pagination--pager" title="{{ prev_post.title | markdownify | strip_html }}">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a>
     {% else %}
       <a href="#" class="pagination--pager disabled">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a>
     {% endif %}
-    {% if page.next %}
-      <a href="{{ base_path }}{{ page.next.url }}" class="pagination--pager" title="{{ page.next.title | markdownify | strip_html }}">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</a>
+    {% if next_post %}
+      <a href="{{ base_path }}{{ next_post.url }}" class="pagination--pager" title="{{ next_post.title | markdownify | strip_html }}">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</a>
     {% else %}
       <a href="#" class="pagination--pager disabled">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</a>
     {% endif %}

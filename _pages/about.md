@@ -1,6 +1,7 @@
 ---
 permalink: /
 title: "Taewook Ha"
+hide_title: true
 author_profile: true
 redirect_from: 
   - /about/
@@ -17,13 +18,11 @@ I am currently a Ph.D. student in Culture Technology at KAIST under the supervis
 
 {% include base_path %}
 
-<table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-<tbody>
+<div class="pub-list">
   {% for post in site.publications reversed %}
     {% include archive-single-publications.html %}
   {% endfor %}
-</tbody>
-</table>
+</div>
 
 
 <!-- # Projects

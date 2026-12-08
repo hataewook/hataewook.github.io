@@ -2,6 +2,12 @@
 
 <!-- start custom head snippets -->
 
+<!-- Support for Editorial Typography (Newsreader, Literata, Inter, JetBrains Mono, Pretendard, RIDIBatang) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
 <!-- Support for Academicons -->
 <link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css"/>
 
@@ -12,6 +18,27 @@
 <link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-192x192.png" sizes="192x192"/>
 <link rel="manifest" href="{{ base_path }}/images/manifest.json"/>
 <link rel="icon" href="/images/favicon.ico"/>
-<meta name="theme-color" content="#ffffff"/>
+<meta name="theme-color" content="#fffff8" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)"/>
+
+<!-- Early locale detection for Writing EN/KO filtering (prevents flash of wrong language) -->
+<script>
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('writing_lang'); } catch (e) {}
+  var lang = (saved === 'ko' || saved === 'en') ? saved : null;
+  if (!lang) {
+    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    var isKoLang = false;
+    for (var i = 0; i < langs.length; i++) {
+      if (/^ko\b/i.test(langs[i])) { isKoLang = true; break; }
+    }
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    lang = (isKoLang || tz === 'Asia/Seoul') ? 'ko' : 'en';
+  }
+  document.documentElement.setAttribute('data-writing-lang', lang);
+})();
+</script>
 
 <!-- end custom head snippets -->

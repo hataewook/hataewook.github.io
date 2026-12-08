@@ -1,48 +1,35 @@
 {% include base_path %}
 
-{% if post.header.teaser %}
-  {% capture teaser %}{{ post.header.teaser }}{% endcapture %}
-{% else %}
-  {% assign teaser = site.teaser %}
-{% endif %}
-
-{% if post.id %}
-  {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
-{% else %}
-  {% assign title = post.title %}
-{% endif %}
-
-<tr style="height: 150px;">
-  <td style="padding:10px;width:30%;vertical-align:middle;border:0px;border-spacing:0px;">
-    <div style="max-width:240px;height:150px;overflow: hidden;display: block;margin-left: auto;margin-right: auto;">
-      <span style="display: inline-block; vertical-align: middle;"></span>
-      <img src="{{ post.imgurl | prepend: '/images/' }}">
-    </div>
-  </td>
-  <td style="padding:10px;width:70%;vertical-align:middle;border:0px;border-spacing:0px;font-size: 1.2em;">
-    <a href="{{ post.paperurl }}" target="_blank"> 
-      <strong>{{post.title}}</strong>
+<article class="pub-item">
+  {% if post.imgurl and post.imgurl != "" %}
+  <div class="pub-thumb">
+    <a href="{{ post.paperurl }}" target="_blank" rel="noopener">
+      <img src="{{ post.imgurl | prepend: '/images/' | prepend: base_path }}" alt="{{ post.title | escape }}" loading="lazy">
     </a>
-    <br>
-    {% for author in post.authors %}
-      {% if author.link.size > 0  %}
-        <a href="{{author.link}}" target="_blank">{{author.name}}</a>{% if author.star %}*{% endif %}{% unless forloop.last %}, {% endunless %}
-      {% else %}
-        <strong>{{author.name}}</strong>{% if author.star %}*{% endif %}{% unless forloop.last %}, {% endunless %}
-      {% endif %}
-    {% endfor %}
-    
-    <br>
-    <em>{{post.venue}}</em>
+  </div>
+  {% endif %}
 
-    <br>
-    {% for link in post.links %}
-      <a href="{{link.link}}" target="_blank">[{{link.name}}]</a> 
-    {% endfor %}
+  <div class="pub-info">
+    <a class="pub-title" href="{{ post.paperurl }}" target="_blank" rel="noopener">{{ post.title }}</a>
 
-    <!-- <br>
-    <div style="padding-top:4px">
-      <p>{{post.excerpt}}</p>
-    </div> -->
-  </td>
-</tr>
+    <div class="pub-authors">
+      {% for author in post.authors %}
+        {% if author.link.size > 0 %}
+          <a href="{{ author.link }}" target="_blank" rel="noopener">{{ author.name }}</a>{% if author.star %}*{% endif %}{% unless forloop.last %}, {% endunless %}
+        {% else %}
+          <strong>{{ author.name }}</strong>{% if author.star %}*{% endif %}{% unless forloop.last %}, {% endunless %}
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="pub-venue">{{ post.venue }}</div>
+
+    {% if post.links.size > 0 %}
+    <div class="pub-links">
+      {% for link in post.links %}
+        <a class="pub-link" href="{{ link.link }}" target="_blank" rel="noopener">{{ link.name }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</article>
