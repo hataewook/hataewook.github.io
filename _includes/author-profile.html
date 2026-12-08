@@ -32,9 +32,6 @@
     <ul class="profile-card__sections">
       <li><a href="{{ base_path }}/publications/"{% if page.url contains '/publications' or page.collection == 'publications' %} class="is-active"{% endif %}>Publications</a></li>
       <li><a href="{{ base_path }}/writing/"{% if page.url contains '/writing' or page.collection == 'posts' %} class="is-active"{% endif %}>Writing</a></li>
-      {% if author.resume %}
-        <li><a href="{{ base_path }}/{{ author.resume }}" target="_blank" rel="noopener">CV</a></li>
-      {% endif %}
     </ul>
 
     <div class="profile-card__group-label">Contact</div>
@@ -50,6 +47,9 @@
       {% endif %}
       {% if author.linkedin %}
         <li><a href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener"><span>LinkedIn</span><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
+      {% endif %}
+      {% if author.resume %}
+        <li><a href="{{ base_path }}/{{ author.resume }}" target="_blank" rel="noopener"><span>CV</span><i class="fa-solid fa-file" aria-hidden="true"></i></a></li>
       {% endif %}
     </ul>
   </nav>
