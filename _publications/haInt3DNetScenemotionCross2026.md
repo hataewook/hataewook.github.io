@@ -3,9 +3,9 @@ title: "Int3DNet: Scene-Motion Cross Attention Network for 3D Intention Predicti
 collection: publications
 permalink: /publication/haInt3DNetScenemotionCross2026
 excerpt: ''
-date: 2026-03-09
-venue: 'IEEE Transactions on Visualization and Computer Graphics'
-paperurl: 'https://arxiv.org/abs/2603.13355'
+date: 2026-04-02
+venue: 'IEEE Transactions on Visualization and Computer Graphics (IEEE VR), 2026'
+paperurl: 'https://doi.org/10.1109/TVCG.2026.3679899'
 imgurl: 'Pasted image 20260318134315.png'
 authors:
   - name: Taewook Ha
@@ -18,6 +18,8 @@ authors:
     link: https://scholar.google.com/citations?hl=en&user=s3Z4Q1oAAAAJ
 links:
   - name: paper
+    link: https://doi.org/10.1109/TVCG.2026.3679899
+  - name: arXiv
     link: https://arxiv.org/abs/2603.13355
 ---
 
