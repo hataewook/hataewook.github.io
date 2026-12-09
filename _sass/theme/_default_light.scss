@@ -2,7 +2,7 @@
     DEFAULT THEME - LIGHT VERSION
     ========================================================================== */
 /* Color codes used for the theme */
-$primary-color              : #2f7f93;
+$primary-color              : #385AF6;
 $gray                       : #7a8288;
 $dark-gray                  : mix(#000, $gray, 40%);
 $darker-gray                : mix(#000, $gray, 60%);
@@ -11,7 +11,7 @@ $lighter-gray               : mix(#fff, $gray, 90%);
 
 /* Color codes used for the site */
 $danger-color               : #ee5f5b;
-$info-color                 : #2f7f93;
+$info-color                 : #385AF6;
 $notice-color               : #7a8288;
 $success-color              : #62c462;
 $warning-color              : #f89406;
@@ -28,7 +28,7 @@ $sidebar-screen-min-width   : 1024px;
 
 /* Default light theme for the site (Tufte-inspired warm editorial palette) */
 :root {
-    --global-base-color                 : #1f4e5f;
+    --global-base-color                 : #385AF6;
     --global-bg-color                   : #fffff8;
     --global-footer-bg-color            : #fffff8;
     --global-border-color               : rgba(26, 26, 24, 0.12);
@@ -36,9 +36,9 @@ $sidebar-screen-min-width   : 1024px;
     --global-code-background-color      : #f4f3ea;
     --global-code-text-color            : #262623;
     --global-fig-caption-color          : #5c5c55;
-    --global-link-color                 : #1f4e5f;
-    --global-link-color-hover           : #0e2e3a;
-    --global-link-color-visited         : #3e5c68;
+    --global-link-color                 : #385AF6;
+    --global-link-color-hover           : #213ec7;
+    --global-link-color-visited         : #4d67d8;
     --global-masthead-link-color        : #2b2b28;
     --global-masthead-link-color-hover  : #111110;
     --global-text-color                 : #1a1a18;
@@ -49,13 +49,13 @@ $sidebar-screen-min-width   : 1024px;
     --editorial-surface                 : #f7f6ee;
     --editorial-masthead-bg             : rgba(255, 255, 248, 0.92);
     --editorial-hover-pill              : rgba(26, 26, 24, 0.06);
-    --editorial-link-underline          : rgba(31, 78, 95, 0.35);
+    --editorial-link-underline          : rgba(56, 90, 246, 0.35);
     --editorial-highlight-weak          : rgba(128, 128, 120, 0.18);
     --editorial-highlight-strong        : rgba(128, 128, 120, 0.32);
     --editorial-example-bg              : rgba(61, 153, 112, 0.12);
     --editorial-example-border          : rgba(61, 153, 112, 0.38);
-    --editorial-definition-bg           : rgba(31, 78, 95, 0.10);
-    --editorial-definition-border       : rgba(31, 78, 95, 0.35);
+    --editorial-definition-bg           : rgba(56, 90, 246, 0.08);
+    --editorial-definition-border       : rgba(56, 90, 246, 0.38);
     --editorial-recap-bg                : rgba(192, 138, 30, 0.12);
     --editorial-recap-border            : rgba(192, 138, 30, 0.38);
     --editorial-note-bg                 : rgba(120, 120, 112, 0.10);

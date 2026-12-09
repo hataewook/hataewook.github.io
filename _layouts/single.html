@@ -43,7 +43,7 @@ layout: default
             {% elsif page.venue and page.date %}
               <p class="post-header__date">Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }}</p>
             {% elsif page.date %}
-              <p class="post-header__date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d %H:%M" }}</time></p>
+              <p class="post-header__date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %Y" }}</time></p>
             {% else %}
               <span class="post-header__date"></span>
             {% endif %}
