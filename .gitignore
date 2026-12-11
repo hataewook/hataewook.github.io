@@ -21,3 +21,7 @@ package-lock.json
 
 # Ignore files created by MacOS
 .DS_Store
+
+# Post source material kept local only (seminar deck, unpublished paper content)
+posts_dir/**/*.pptx
+posts_dir/**/_unpublished/
