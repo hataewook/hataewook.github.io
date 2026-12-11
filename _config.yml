@@ -193,6 +193,7 @@ exclude:
   - README
   - tmp
   - vendor
+  - "posts_dir/**/*.pptx"
 keep_files:
   - .git
   - .svn
